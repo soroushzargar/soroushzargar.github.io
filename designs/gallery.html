@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Four design directions — soroushzargar.github.io</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23141416'/%3E%3Cg fill='%23f4f4f2'%3E%3Crect x='14' y='14' width='16' height='16' rx='3'/%3E%3Crect x='34' y='14' width='16' height='16' rx='3'/%3E%3Crect x='14' y='34' width='16' height='16' rx='3'/%3E%3Crect x='34' y='34' width='16' height='16' rx='3'/%3E%3C/g%3E%3C/svg%3E" />
+<style>
+  :root {
+    --bg: #ecebe6;
+    --card: #f8f7f4;
+    --ink: #16161a;
+    --muted: #6d6c66;
+    --rule: #d6d4cc;
+    --accent: #2f55c8;
+    --ui: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.55 var(--ui); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  header {
+    max-width: 1600px; margin: 0 auto; padding: 40px 32px 8px;
+    display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end;
+  }
+  h1 { margin: 0 0 6px; font-size: 28px; font-weight: 650; letter-spacing: -0.015em; }
+  .sub { margin: 0; color: var(--muted); max-width: 720px; }
+  .current { font-size: 13px; color: var(--muted); }
+  .current a { color: var(--ink); }
+
+  .controls {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .controls-inner {
+    max-width: 1600px; margin: 0 auto; padding: 14px 32px;
+    display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center;
+  }
+  .seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 9px; overflow: hidden; background: var(--card); }
+  .seg button {
+    font: 500 13px/1 var(--ui); color: var(--ink); background: none; border: 0; padding: 9px 13px; cursor: pointer;
+  }
+  .seg button + button { border-left: 1px solid var(--rule); }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+  .seg button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .ctl-label { font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-right: 8px; }
+
+  main {
+    max-width: 1600px; margin: 0 auto; padding: 24px 32px 64px;
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px;
+  }
+  main.is-mobile { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { main, main.is-mobile { grid-template-columns: 1fr; } }
+
+  .card { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .frame { position: relative; overflow: hidden; border-bottom: 1px solid var(--rule); background: #fff; }
+  .frame iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; }
+  .frame .open-over {
+    position: absolute; inset: 0; display: block; z-index: 2;
+    background: transparent; cursor: zoom-in;
+  }
+  .frame.interactive .open-over { display: none; }
+
+  .meta { padding: 18px 20px 20px; display: grid; gap: 8px; }
+  .title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+  .title-row h2 { margin: 0; font-size: 20px; font-weight: 650; letter-spacing: -0.01em; }
+  .title-row h2 span { color: var(--muted); font-weight: 500; margin-right: 6px; }
+  .open { font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; }
+  .open:hover { color: var(--accent); }
+  .innovation { margin: 0; font-weight: 600; }
+  .innovation b { font-weight: 600; color: var(--accent); }
+  .desc { margin: 0; color: #3b3a36; }
+  .try { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .try kbd { font: 600 11px/1 ui-monospace, Menlo, monospace; padding: 2px 5px; border: 1px solid var(--rule); border-bottom-width: 2px; border-radius: 4px; background: #fff; color: var(--ink); }
+  .row { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; }
+  .interact { font: 500 12px/1 var(--ui); border: 1px solid var(--rule); background: #fff; border-radius: 6px; padding: 6px 9px; cursor: pointer; }
+  .interact[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); }
+  main.is-mobile .desc, main.is-mobile .try { display: none; }
+
+  footer { max-width: 1600px; margin: 0 auto; padding: 0 32px 48px; color: var(--muted); font-size: 13px; }
+  code { font: 12.5px ui-monospace, Menlo, monospace; background: #fff; border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Four design directions</h1>
+    <p class="sub">The same pages, the same content, in the same order. Four designs, each innovative in one way. Every preview below is the live site, served from <code>designs/&lt;name&gt;/</code> over the repository root.</p>
+  </div>
+  <div class="current">Compare with the <a data-current-link href="#">current site ↗</a></div>
+</header>
+
+<div class="controls">
+  <div class="controls-inner">
+    <div>
+      <span class="ctl-label">Page</span>
+      <div class="seg" role="group" aria-label="Page shown in every preview" data-page-seg>
+        <button aria-pressed="true" data-path="/index.html">Home</button>
+        <button aria-pressed="false" data-path="/publications.html">Publications</button>
+        <button aria-pressed="false" data-path="/pub.html?id=one-sample-2025">Paper</button>
+        <button aria-pressed="false" data-path="/blog.html">Writing</button>
+        <button aria-pressed="false" data-path="/blog-post.html?slug=adversarial-self-distillation">Post</button>
+        <button aria-pressed="false" data-path="/cv.html">CV</button>
+        <button aria-pressed="false" data-path="/missing-page">404</button>
+      </div>
+    </div>
+    <div>
+      <span class="ctl-label">Viewport</span>
+      <div class="seg" role="group" aria-label="Viewport" data-vp-seg>
+        <button aria-pressed="true" data-vp="desktop">Desktop 1440</button>
+        <button aria-pressed="false" data-vp="mobile">Mobile 390</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<main data-grid></main>
+
+<footer>
+  The previews are scaled-down live pages: click one to open it full size, or press “Interact” to use it in place.
+  Inside a design, the dark pill in the bottom-right corner jumps to the same page in another design. It is added by the preview server and is not part of any design.
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var INFO = {
+    preprint: {
+      innovation: "The site <b>typeset as a paper</b>",
+      desc: "Each page is laid out like an arXiv preprint. The name is the title, the introduction is the abstract, and the sections are numbered. Links, dates and venues sit in Tufte-style margin notes, experience is a booktabs table, and publications are a bibliography whose entries open a citation preview.",
+      try: "Hover a reference in §3 or on Publications. On a phone, tap a ⊕ to open a margin note."
+    },
+    coverage: {
+      innovation: "<b>The research, explorable</b>, in the hero",
+      desc: "The hero is a live conformal-prediction field. Your cursor is a test point, and the classifier returns a prediction set for it. Drag the α slider to trade coverage for set size and watch the regions change. The rest of the site uses the same instrument-panel look, with sets in braces and figures shown as plates.",
+      try: "Move the cursor over the field. Drag α. Press <kbd>←</kbd> <kbd>→</kbd> on the slider."
+    },
+    topology: {
+      innovation: "<b>Everything is connected</b>: a topic graph",
+      desc: "Research topics, papers and write-ups form one graph. The Research section draws it, and hovering a topic lights up its papers there and in Selected work. On Publications, the same topics filter the list. A Swiss grid in a primary palette, with one colour per topic.",
+      try: "Hover a topic or a node in §Research. Click a topic chip on Publications."
+    },
+    folio: {
+      innovation: "<b>Never lose the map</b>: keyboard-first navigation",
+      desc: "A split screen. The left panel is always a live map of the current page (sections, years or headings) that tracks your scroll. A ⌘K command palette searches every page, section, paper and post, and keyboard shortcuts move between sections and pages.",
+      try: "Press <kbd>⌘K</kbd> or <kbd>/</kbd>, then <kbd>j</kbd> / <kbd>k</kbd>, <kbd>g</kbd> <kbd>p</kbd>, and <kbd>?</kbd>."
+    }
+  };
+
+  var grid = document.querySelector("[data-grid]");
+  var path = "/index.html";
+  var vp = "desktop";
+  var VIEWPORTS = { desktop: { w: 1440, h: 900 }, mobile: { w: 390, h: 844 } };
+  var host = location.hostname;
+  var cards = [];
+
+  function siteUrl(port, p) { return location.protocol + "//" + host + ":" + port + p; }
+
+  fetch("/__designs.json").then(function (r) { return r.json(); }).then(function (cfg) {
+    var current = cfg.sites.filter(function (s) { return s.slug === "current"; })[0];
+    document.querySelector("[data-current-link]").href = siteUrl(current.port, "/");
+
+    cfg.sites.filter(function (s) { return INFO[s.slug]; }).forEach(function (site) {
+      var info = INFO[site.slug];
+      var card = document.createElement("article");
+      card.className = "card";
+      card.innerHTML =
+        '<div class="frame"><iframe loading="lazy" title="' + site.name + ' preview"></iframe><a class="open-over" target="_blank" aria-label="Open ' + site.name + ' full size"></a></div>' +
+        '<div class="meta">' +
+          '<div class="title-row"><h2><span>' + site.offset + '.</span>' + site.name + '</h2>' +
+          '<a class="open" target="_blank">Open full size ↗</a></div>' +
+          '<p class="innovation">' + info.innovation + "</p>" +
+          '<p class="desc">' + info.desc + "</p>" +
+          '<p class="try">Try: ' + info.try + "</p>" +
+          '<div class="row"><button class="interact" aria-pressed="false">Interact in place</button><span style="color:var(--muted)">' + host + ":" + site.port + "</span></div>" +
+        "</div>";
+      grid.appendChild(card);
+
+      var frame = card.querySelector(".frame");
+      var iframe = card.querySelector("iframe");
+      var toggle = card.querySelector(".interact");
+      toggle.addEventListener("click", function () {
+        var on = frame.classList.toggle("interactive");
+        toggle.setAttribute("aria-pressed", String(on));
+      });
+      cards.push({ site: site, card: card, frame: frame, iframe: iframe });
+    });
+
+    render();
+    new ResizeObserver(layout).observe(grid);
+  });
+
+  function render() {
+    grid.classList.toggle("is-mobile", vp === "mobile");
+    cards.forEach(function (c) {
+      var url = siteUrl(c.site.port, path);
+      if (c.iframe.getAttribute("src") !== url) c.iframe.setAttribute("src", url);
+      c.card.querySelector(".open").href = url;
+      c.card.querySelector(".open-over").href = url;
+    });
+    layout();
+  }
+
+  function layout() {
+    var size = VIEWPORTS[vp];
+    cards.forEach(function (c) {
+      var width = c.frame.clientWidth;
+      var scale = width / size.w;
+      c.iframe.style.width = size.w + "px";
+      c.iframe.style.height = size.h + "px";
+      c.iframe.style.transform = "scale(" + scale + ")";
+      c.frame.style.height = Math.round(size.h * scale) + "px";
+    });
+  }
+
+  function bindSeg(selector, attr, set) {
+    var seg = document.querySelector(selector);
+    seg.addEventListener("click", function (e) {
+      var b = e.target.closest("button");
+      if (!b) return;
+      Array.prototype.forEach.call(seg.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      set(b.getAttribute(attr));
+      render();
+    });
+  }
+  bindSeg("[data-page-seg]", "data-path", function (v) { path = v; });
+  bindSeg("[data-vp-seg]", "data-vp", function (v) { vp = v; });
+})();
+</script>
+</body>
+</html>
