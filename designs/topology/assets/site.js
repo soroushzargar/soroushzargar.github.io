@@ -377,7 +377,7 @@
     var spanX = (maxX - minX) || 1, spanY = (maxY - minY) || 1;
     var s = (W - 2 * padX) / spanX;
     var H = spanY * s + padTop + padBottom;
-    var Hmax = portrait ? 720 : Math.min(680, Math.max(380, W * 1.1));
+    var Hmax = portrait ? Math.min(720, Math.max(420, W * 1.15)) : Math.min(680, Math.max(380, W * 1.1));
     if (H > Hmax) { H = Hmax; s = (H - padTop - padBottom) / spanY; }
     H = Math.round(Math.max(H, 320));
     var offX = (W - spanX * s) / 2, offY = padTop + ((H - padTop - padBottom) - spanY * s) / 2;

@@ -1186,6 +1186,7 @@ a.topic-chip:hover .topic-mark[data-t="graph"] { background: var(--ground); }
   .page-intro, .cv-head .page-intro { grid-column: 1 / -1; font-size: 11pt; max-width: none; }
   .sec-inner { padding: 8px 0 14px; row-gap: 8px; }
   .sec-label { font-size: 11pt; }
+  .sec-head, .sec-label { break-after: avoid; page-break-after: avoid; }
   .cv-row, .cv-publication, .cv-skill-row, .cv-award, .cv-reference-grid > div, .tl-row, .pub-item { break-inside: avoid; }
   .cv-row { padding: 7px 0 8px; }
   .cv-body { font-size: 10pt; }
@@ -1201,7 +1202,8 @@ a.topic-chip:hover .topic-mark[data-t="graph"] { background: var(--ground); }
   .about-portrait img { filter: grayscale(1); }
 }
 
-/* ── Late additions ───────────────────────────────────────────────────── */
+/* ── Additions ─────────────────────────────────────────────────────────── */
 .post-list-wrap { padding-bottom: var(--sec-y); }
 .post-list > noscript, .post-list > .page-intro { grid-column: 1 / -1; padding-top: 24px; }
 .teaser-host { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; row-gap: 0; }
+html:not(.js) .js-only { display: none; }
