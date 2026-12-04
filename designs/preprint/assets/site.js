@@ -257,7 +257,7 @@
           links.poster ? bracket(links.poster, "Poster ↗", true) : "",
           links.talk ? bracket(links.talk, "Talk ↗", true) : "",
           bracket(pubHref(pub), "Abstract →"),
-          pub.postSlug ? bracket("blog-post.html?slug=" + encodeURIComponent(pub.postSlug), "Write-up →") : ""
+          pub.postSlug ? bracket("blog-post.html?slug=" + encodeURIComponent(pub.postSlug), "Read the write-up →") : ""
         ].filter(Boolean).join("");
 
         return (
