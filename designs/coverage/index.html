@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Soroush H. Zargarbashi — Trustworthy AI Researcher</title>
+<meta name="description" content="PhD researcher in Trustworthy AI at CISPA Helmholtz Center and the University of Cologne. Conformal prediction, uncertainty quantification, adversarial robustness." />
+<meta name="theme-color" content="#0b0e13" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Soroush H. Zargarbashi — Trustworthy AI Researcher" />
+<meta property="og:description" content="Prediction sets with provable, distribution-free coverage, and certificates that hold under adversarial perturbation." />
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" />
+<link rel="stylesheet" href="assets/site.css?v=20261204-1" />
+<script>document.documentElement.className += " js";</script>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand" href="index.html"><svg class="brand-mark" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="4" r="2.6" fill="#a78bfa"/><circle cx="3.6" cy="11.6" r="2.6" fill="#f5a524"/><circle cx="12.4" cy="11.6" r="2.6" fill="#2dd4bf"/></svg>Soroush H. Zargarbashi</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html" aria-current="page">Index</a>
+      <a href="publications.html">Publications</a>
+      <a href="blog.html">Writing</a>
+      <a href="cv.html">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ── Hero: name, lede, and the instrument ──────────────────────────── -->
+  <section class="hero" aria-labelledby="hero-name">
+    <div class="hero-text">
+      <h1 class="hero-name reveal d1" id="hero-name">Soroush H. <span class="it">Zargarbashi</span></h1>
+      <p class="hero-lede reveal d2">
+        In work I am a post-doctoral researcher in Trustworthy, and Efficient AI.
+        In parallel, I live by thinking about how technology interacts with society, and how to avoid its pitfalls. I am also an amateur photographer, if you like nice photos, check out my <a class="link-accent" href="https://www.unsplash.com/@soroushzargar" target="_blank" rel="noopener">Unsplash</a>.
+      </p>
+      <div class="hero-links reveal d3">
+        <a class="btn btn--primary" href="publications.html">Publications <span aria-hidden="true">→</span></a>
+        <a class="btn" href="cv.html">Curriculum Vitae <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+
+    <figure class="instrument ticks reveal d2" data-field aria-labelledby="field-title">
+      <div class="instrument-head">
+        <span id="field-title">Split conformal prediction</span>
+        <span class="status">3 classes · n = 500</span>
+      </div>
+
+      <div class="field-stage" tabindex="0" role="group" aria-label="Test point. Move it with the pointer, or with the arrow keys.">
+        <canvas role="img" aria-label="Interactive figure: three classes, A, B and C, in a two-dimensional feature space. The shading shows the prediction set C(x) that conformal prediction returns at each location for the chosen miscoverage level alpha; striped regions are ambiguous, unshaded regions are empty. A test point follows the pointer, and a readout next to it lists its prediction set and class probabilities."></canvas>
+        <span class="field-axis field-axis--y" aria-hidden="true">x₂</span>
+        <span class="field-axis field-axis--x" aria-hidden="true">x₁</span>
+        <div class="field-readout" aria-hidden="true">
+          <div class="ro-set">C(x) = <span data-ro-set>{A}</span></div>
+          <div class="ro-bars">
+            <div class="ro-row"><span class="ro-k">A</span><span class="ro-track"><span class="ro-fill" style="background:#f5a524"></span></span><span class="ro-p">0.00</span></div>
+            <div class="ro-row"><span class="ro-k">B</span><span class="ro-track"><span class="ro-fill" style="background:#2dd4bf"></span></span><span class="ro-p">0.00</span></div>
+            <div class="ro-row"><span class="ro-k">C</span><span class="ro-track"><span class="ro-fill" style="background:#a78bfa"></span></span><span class="ro-p">0.00</span></div>
+            <span class="ro-thr-col"><span class="ro-thr"></span></span>
+          </div>
+          <div class="ro-foot" data-ro-foot>1 − q̂</div>
+        </div>
+        <noscript><p class="field-noscript">This figure is interactive and needs JavaScript.</p></noscript>
+      </div>
+
+      <div class="field-controls">
+        <label class="field-alpha" for="field-alpha">α = <output data-alpha>0.10</output><span class="sep">·</span>target coverage <output data-target>90%</output></label>
+        <p class="field-stats" aria-hidden="true"><span class="st">empirical coverage <b data-cov>—</b></span> · <span class="st">mean set size <b data-size>—</b></span></p>
+        <div class="field-range-row">
+          <span aria-hidden="true">0.01</span>
+          <input class="field-range" id="field-alpha" type="range" min="0.01" max="0.30" step="0.01" value="0.10" />
+          <span aria-hidden="true">0.30</span>
+        </div>
+        <p class="sr-only" aria-live="polite" data-live></p>
+      </div>
+
+      <figcaption class="field-legend">
+        <span><i class="sw sw--a" aria-hidden="true"></i>A</span>
+        <span><i class="sw sw--b" aria-hidden="true"></i>B</span>
+        <span><i class="sw sw--c" aria-hidden="true"></i>C</span>
+        <span><i class="sw sw--hatch" aria-hidden="true"></i>hatched = ambiguous</span>
+        <span><i class="sw sw--empty" aria-hidden="true"></i>∅ = empty</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ── About ─────────────────────────────────────────────────────────── -->
+  <section class="band" aria-labelledby="about-label">
+    <div class="band-grid">
+      <h2 class="band-label" id="about-label"><span class="band-idx" aria-hidden="true">01</span><span class="band-name">About</span></h2>
+      <div class="about">
+        <div class="about-portrait ticks reveal">
+          <img src="portrait.jpg" alt="Portrait of Soroush H. Zargarbashi" width="440" height="550" />
+        </div>
+        <div class="about-body">
+          <p class="about-lede reveal d1">
+            My research centers at making trustworthy statistical guarantees on machine learning behavior cheaper to use.
+            That umbrella covers robustness, and uncertainty quantification.
+          </p>
+          <p class="reveal d2">
+            I am a post-doctoral researcher in the research group of
+            <a class="link-accent" href="https://relationalml.github.io" target="_blank" rel="noopener"> Dr. Rebekka Burkholz</a>
+            at CISPA, Germany. I also had the experience of working in industry research at Apple.
+          </p>
+          <p class="reveal d2">
+            Before that I was a PhD student focused on Trustworthy AI, advised by
+            <a class="link-accent" href="https://abojchevski.github.io" target="_blank" rel="noopener">Prof. Dr. Aleksandar Bojchevski</a>
+            at CISPA, and University of Cologne. My work
+            centered on conformal prediction, uncertainty quantification, and adversarial robustness —
+            with a current focus on graph-structured data and large language models.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Research, written as sets ─────────────────────────────────────── -->
+  <section class="band" aria-labelledby="research-label">
+    <div class="band-grid">
+      <h2 class="band-label" id="research-label"><span class="band-idx" aria-hidden="true">02</span><span class="band-name">Research</span></h2>
+
+      <div class="sets reveal">
+        <div class="set">
+          <div class="set-head">
+            <h3 class="set-name">Conformal prediction <span class="eq" aria-hidden="true">=</span></h3>
+            <span class="set-card" aria-hidden="true">|S| = 6</span>
+          </div>
+          <p class="set-body"><span class="brace brace--open" aria-hidden="true">{</span><span class="el">Prediction sets<span class="cm">,</span></span> <span class="el">Distribution-free coverage<span class="cm">,</span></span> <span class="el">Finite-sample guarantees<span class="cm">,</span></span> <span class="el">Nonconformity scores<span class="cm">,</span></span> <span class="el">Exchangeability<span class="cm">,</span></span> <span class="el">Set efficiency<span class="brace brace--close" aria-hidden="true">}</span></span></p>
+        </div>
+        <div class="set">
+          <div class="set-head">
+            <h3 class="set-name">Adversarial robustness <span class="eq" aria-hidden="true">=</span></h3>
+            <span class="set-card" aria-hidden="true">|S| = 6</span>
+          </div>
+          <p class="set-body"><span class="brace brace--open" aria-hidden="true">{</span><span class="el">Randomized smoothing<span class="cm">,</span></span> <span class="el">Robustness certificates<span class="cm">,</span></span> <span class="el">Binary certification<span class="cm">,</span></span> <span class="el">ℓ₂ and ℓ∞ threat models<span class="cm">,</span></span> <span class="el">Coverage under attack<span class="cm">,</span></span> <span class="el">Evolutionary attacks<span class="brace brace--close" aria-hidden="true">}</span></span></p>
+        </div>
+        <div class="set">
+          <div class="set-head">
+            <h3 class="set-name">Graph learning <span class="eq" aria-hidden="true">=</span></h3>
+            <span class="set-card" aria-hidden="true">|S| = 5</span>
+          </div>
+          <p class="set-body"><span class="brace brace--open" aria-hidden="true">{</span><span class="el">Graph neural networks<span class="cm">,</span></span> <span class="el">Node classification<span class="cm">,</span></span> <span class="el">Message passing<span class="cm">,</span></span> <span class="el">Transductive and inductive settings<span class="cm">,</span></span> <span class="el">Non-exchangeable data<span class="brace brace--close" aria-hidden="true">}</span></span></p>
+        </div>
+        <div class="set">
+          <div class="set-head">
+            <h3 class="set-name">Uncertainty quantification <span class="eq" aria-hidden="true">=</span></h3>
+            <span class="set-card" aria-hidden="true">|S| = 5</span>
+          </div>
+          <p class="set-body"><span class="brace brace--open" aria-hidden="true">{</span><span class="el">Epistemic and aleatoric uncertainty<span class="cm">,</span></span> <span class="el">Calibration<span class="cm">,</span></span> <span class="el">Distribution shift<span class="cm">,</span></span> <span class="el">Test-time recalibration<span class="cm">,</span></span> <span class="el">Large language models<span class="brace brace--close" aria-hidden="true">}</span></span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Selected work ─────────────────────────────────────────────────── -->
+  <section class="band" aria-labelledby="work-label">
+    <div class="band-grid">
+      <h2 class="band-label" id="work-label"><span class="band-idx" aria-hidden="true">03</span><span class="band-name">Selected work</span></h2>
+      <div>
+        <div class="work-list reveal" data-selected-work><p class="list-skeleton">loading selected work</p></div>
+        <p class="mt-24"><a class="link-more" href="publications.html">All publications →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Experience ────────────────────────────────────────────────────── -->
+  <section class="band" aria-labelledby="experience-label">
+    <div class="band-grid">
+      <h2 class="band-label" id="experience-label"><span class="band-idx" aria-hidden="true">04</span><span class="band-name">Experience</span></h2>
+
+      <ol class="timeline reveal">
+        <li class="tl-row is-pending">
+          <div class="tl-date">Planned for 2026</div>
+          <div class="tl-body"><div class="tl-card">
+            <h3 class="tl-title">Applied Scientist Intern, Microsoft</h3>
+            <p class="tl-desc">Pending for final visa approvals.</p>
+          </div></div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-date">May — Oct 2025</div>
+          <div class="tl-body">
+            <h3 class="tl-title">Research Intern, Apple — Speech Translation</h3>
+            <p class="tl-desc">Finetuned LLMs for speech translation. Distributed multi-GPU training, data sharding, speech embeddings, synthetic data pipelines.</p>
+          </div>
+        </li>
+        <li class="tl-row is-current">
+          <div class="tl-date">2022 — Now</div>
+          <div class="tl-body">
+            <h3 class="tl-title">Doctoral Researcher, CISPA Helmholtz Center</h3>
+            <p class="tl-desc">Trustworthy AI — uncertainty quantification, conformal prediction, robustness. Published at ICML, ICLR, and NeurIPS.</p>
+          </div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-date">2021 — 2022</div>
+          <div class="tl-body">
+            <h3 class="tl-title">Senior Backend Developer, Dorfak Intelligent Trading</h3>
+            <p class="tl-desc">Microservice architectures for algorithmic trading systems. Django REST Framework, Docker.</p>
+          </div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-date">2020 — 2021</div>
+          <div class="tl-body">
+            <h3 class="tl-title">Senior Data &amp; ML Scientist, Aarman Pajouhan Sooba</h3>
+            <p class="tl-desc">AI-based forecasting for electricity markets at national scale. Time series modelling under international research collaboration.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Education ─────────────────────────────────────────────────────── -->
+  <section class="band" aria-labelledby="education-label">
+    <div class="band-grid">
+      <h2 class="band-label" id="education-label"><span class="band-idx" aria-hidden="true">05</span><span class="band-name">Education</span></h2>
+
+      <ol class="timeline reveal">
+        <li class="tl-row is-current">
+          <div class="tl-date">2022 — Now</div>
+          <div class="tl-body">
+            <h3 class="tl-title">Ph.D. in Artificial Intelligence, University of Cologne</h3>
+            <p class="tl-desc"><em>Thesis</em> — Distribution-Free Uncertainty Quantification under Adversarial Attacks and Graph Dependencies. Advisor: Prof. Dr. Aleksandar Bojchevski.</p>
+          </div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-date">2017 — 2020</div>
+          <div class="tl-body">
+            <h3 class="tl-title">M.Sc. in Artificial Intelligence, University of Tehran</h3>
+            <p class="tl-desc"><em>Thesis</em> — Speech Enhancement under Adverse Acoustic Conditions. Supervised by Dr. Bagher BabaAli and Prof. Dr. Yu Tsao (Academia Sinica).</p>
+          </div>
+        </li>
+        <li class="tl-row">
+          <div class="tl-date">2012 — 2017</div>
+          <div class="tl-body">
+            <h3 class="tl-title">B.Sc. in Computer Engineering, Isfahan University of Technology</h3>
+            <p class="tl-desc"><em>Thesis</em> — Normalized Dot Product Representation of Graphs.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ── Writing ───────────────────────────────────────────────────────── -->
+  <section class="band" aria-labelledby="writing-label">
+    <div class="band-grid">
+      <h2 class="band-label" id="writing-label"><span class="band-idx" aria-hidden="true">06</span><span class="band-name">Writing</span></h2>
+      <div>
+        <div class="reveal" data-latest-post><p class="list-skeleton">loading latest post</p></div>
+        <p class="mt-24"><a class="link-more" href="blog.html">All writing →</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact ───────────────────────────────────────────────────────── -->
+  <section class="band" id="contact" aria-labelledby="contact-label">
+    <div class="band-grid">
+      <h2 class="band-label" id="contact-label"><span class="band-idx" aria-hidden="true">07</span><span class="band-name">Contact</span></h2>
+
+      <div class="contact-grid reveal">
+        <a class="link-quiet" href="mailto:soroushzargar@gmail.com">soroushzargar@gmail.com</a>
+        <a class="link-quiet" href="https://linkedin.com/in/soroushzargar" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="link-quiet" href="https://github.com/soroushzargar" target="_blank" rel="noopener">GitHub ↗</a>
+        <a class="link-quiet" href="https://scholar.google.com/citations?user=XnPiy-YAAAAJ" target="_blank" rel="noopener">Google Scholar ↗</a>
+        <a class="link-quiet" href="resume.pdf" target="_blank">CV / PDF ↗</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <span>© 2026 Soroush H. Zargarbashi</span>
+    <span>Made mostly by Claude and ChatGPT</span>
+  </div>
+</footer>
+
+<script src="assets/site.js?v=20261204-1"></script>
+<script src="assets/field.js?v=20261204-1"></script>
+</body>
+</html>
